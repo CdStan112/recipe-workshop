@@ -1,5 +1,3 @@
-import './styles.css';
-
 import { fetchRecipes } from './api';
 import type { Recipe } from './types/recipeTypes';
 import { createRecipeCard } from './templates/recipe';

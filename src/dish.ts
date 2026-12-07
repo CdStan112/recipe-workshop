@@ -1,4 +1,3 @@
-import './styles.css';
 import { fetchRecipeById } from './api';
 import type { Recipe } from './types/recipeTypes';
 import { createDishTop, createDishBottom } from './templates/dishContent';
