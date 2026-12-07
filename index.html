@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Что приготовить?</title>
+</head>
+
+<body class="page">
+
+  <header class="header">
+    <div class="header__container container">
+      <a class="logo" href="#">
+        <img class="logo__icon" src="images/logo-green-leaf.svg" width="34" height="34" alt="">
+        <span class="logo__text">Что приготовить?</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container index__container">
+
+      <section class="intro">
+        <h1 class="intro__h1">Рецепты на каждый день</h1>
+        <p class="intro__text">Выбери блюдо из подборки или найди его по названию</p>
+      </section>
+
+      <form class="search-form" action="#" method="get">
+        <label class="search-form__label" for="recipe-search">Поиск по названию</label>
+        <div class="search-form__flex">
+          <input class="search-form__input" id="recipe-search" type="search" placeholder="Например, Chicken" autocomplete="off"/>
+          <button class="search-form__button button button--secondary" type="reset">Сбросить</button>
+        </div>
+      </form>
+
+      <section class="recipes">
+        <p class="recipes__count">Загрузка рецептов...</p>
+        <ul class="recipes__grid">
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__container container">
+      <p class="footer__text">© Codemasters International, 2026</p>
+    </div>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>

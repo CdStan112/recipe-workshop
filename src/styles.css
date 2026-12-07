@@ -1,0 +1,495 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,dl,dd {
+  margin: 0;
+  font-weight: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,ol{
+  padding: 0;
+  list-style: none;
+}
+
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:root {
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --color-bg: #F7F3EA;
+  --color-surface: #FFFFFF;
+  --color-primary: #2F6B4F;
+  --color-primary-hover: #23533D; 
+  --color-text: #1F2A24;
+  --color-grey-text: #667169;
+  --color-border: #D7D9D1;
+  --color-focus: #E99C4A;
+  --color-placeholder:#D4D6DC;
+  --color-badge-bg: #DDE8DF;
+  --color-badge-text: #244F3C;  
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 24px;
+  }
+}
+
+.page{
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.35;
+}
+
+/*---------- ХЕДЕР ----------*/
+
+.header{
+  background-color: var(--color-surface);
+}
+
+.header__container{
+  display: flex;
+  min-height: 72px; 
+  align-items: center;
+} 
+
+.logo{
+  display: inline-flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+}
+
+.logo__text{
+  font-weight: var(--fw-bold);
+  font-size: 18px;
+}
+
+/*---------- ЗАГОЛОВОК ----------*/
+
+.main{
+  padding-top: 52px;
+  padding-bottom: 36px;
+  flex:1;
+}
+
+.index__container{
+  gap:28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.intro{
+  display: flex;
+  flex-direction: column;
+  gap:10px;
+}
+
+.intro__h1{
+  font-weight: var(--fw-bold);
+  font-size: 42px;
+}
+
+.intro__text{
+  font-size: 17px;
+  color: var(--color-grey-text);
+}
+
+/*---------- ФОРМА И КНОПКИ ----------*/
+
+.search-form{
+  display: flex;
+  flex-direction: column;
+  gap:10px;
+}
+.search-form__label{
+  font-size: 14px;
+  font-weight: var(--fw-semibold);
+}
+
+
+.search-form__flex{
+  display: flex;
+  gap:12px;
+  flex-direction: column;
+}
+
+@media (min-width: 640px) {
+  .search-form__flex {
+    flex-direction: row;
+  }
+
+  .search-form__input {
+    flex: 1;
+    min-width: 0;
+  }
+}
+.search-form__input{
+  height: 46px;
+  padding-left:43px;
+  padding-right: 16px;
+  background-color: var(--color-surface);
+  background-image: url("/images/magglass.svg");
+  background-size: 19px 19px;
+  background-repeat: no-repeat;
+  background-position: 14px center;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color:var(--color-text);
+  font-size: 15px;
+}
+.search-form__input::placeholder{
+  color: var(--color-grey-text);
+}
+
+.search-form__input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.search-form__input:focus,
+.button:focus-visible,
+.logo:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding-inline: 24px;
+  font-size: 14px;
+  font-weight: var(--fw-semibold);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.button--secondary {
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.button--primary {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.button--secondary:hover {
+  background-color: var(--color-bg);
+}
+
+.button--primary:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+/*---------- КАРТОЧКИ ----------*/
+
+.recipes__count {
+  margin-bottom: 28px;
+  font-size: 15px;
+  font-weight: var(--fw-semibold);
+  color: var(--color-text);
+}
+
+.recipes__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .recipes__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .recipes__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+}
+
+
+.recipe-card{
+
+  min-height: 560px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+  width: 100%
+}
+
+
+.recipe-card__image{
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background-color: var(--color-placeholder);
+}
+
+.recipe-card__desc{
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding:20px;
+  gap:12px;
+}
+
+.recipe-card__nation{
+  align-self: flex-start;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: var(--fw-semibold);
+  color: var(--color-badge-text);
+  background-color: var(--color-badge-bg);
+  border-radius: 999px;
+}
+
+.recipe-card__name {
+  font-size: 21px;
+  font-weight: var(--fw-bold);
+}
+
+.recipe-card__time {
+  margin-top: auto;
+  padding-left: 23px;
+  background-image: url("/images/clock.svg");
+  background-repeat: no-repeat;
+  background-size: 17px 17px;
+  background-position: left center;
+  font-size: 14px;
+  color: var(--color-grey-text);
+  font-weight: var(--fw-medium);
+}
+
+.recipe-card__button {
+  width: 100%;
+}
+/*---------- ОТДЕЛЬНОЕ БЛЮДО----------*/
+
+.dish__container{
+  gap:28px;
+  display: flex;
+  flex-direction: column;
+}
+
+
+.dish__back{
+  padding-left: 27px;
+  background-image: url("/images/arrow-left.svg");
+  background-repeat: no-repeat;
+  background-size: 19px 19px;
+  background-position: left center;
+  font-size: 14px;
+  color: var(--color-primary);
+
+}
+
+.dish__title{
+  font-size: 46px;
+  color: var(--color-text);
+
+}
+
+.dish__top{
+  display: grid;
+  grid-template-columns: 1fr; 
+  gap: 24px;
+}
+
+@media (min-width: 1024px){
+  .dish__top{
+    grid-template-columns: 2fr 1fr; 
+  }
+}
+
+.dish__image{
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 14px;
+  background-color: var(--color-placeholder);
+}
+
+.about-dish{
+  align-self: start;
+  border-radius: 12px;
+  background-color: var(--color-surface);
+  padding: 24px;
+}
+
+.about-dish__title{
+  font-size: 19px;
+  font-weight: var(--fw-bold);
+
+}
+
+
+
+.about-dish__row{
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 0;
+  
+}
+
+.about-dish__term{
+  font-size: 14px;
+  font-weight: var(--fw-medium);
+  color: var(--color-grey-text);
+}
+
+.about-dish__value{
+  font-size: 14px;
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+}
+
+.dish__bottom{
+  display: grid;
+  grid-template-columns: 1fr; 
+  padding-top: 18px;
+}
+
+@media (min-width: 640px){
+  .dish__bottom{
+    grid-template-columns: 1fr 2fr; 
+  }
+}
+
+.ingredients{
+  display: flex;
+  flex-direction: column;
+  gap:16px;
+}
+
+.ingredients__title{
+  font-size: 26px;
+}
+
+
+.ingredients__list {
+  display: flex;
+  flex-direction: column;
+  list-style: disc;
+  padding-left: 20px;
+  gap:16px;
+  font-size: 15px;
+}
+
+.ingredients__item::marker{
+  color: var(--color-primary);
+}
+
+.steps{
+  display: flex;
+  flex-direction: column;
+  gap:16px;
+}
+
+.steps__title{
+  font-size: 26px;
+
+}
+
+.steps__list{
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  counter-reset: step-counter;
+}
+
+.steps__item{
+  display: flex;
+  align-items: flex-start;
+
+  gap: 12px;
+  font-size: 15px;
+  counter-increment: step-counter;
+
+}
+
+.steps__item::before{
+  content: counter(step-counter);
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 15px;
+  background-color: var(--color-badge-bg);
+  color: var(--color-badge-text);
+  font-size: 13px;
+  font-weight: var(--fw-bold);
+}
+/*---------- ФУТЕР ----------*/
+.footer{
+  background-color: var(--color-surface);
+  
+}
+
+.footer__container{
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  font-size: 13px;
+  font-weight: var(--fw-medium);
+}
+
+.footer__text{
+  color: var(--color-grey-text);
+}
